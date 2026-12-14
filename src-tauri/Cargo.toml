@@ -1,0 +1,23 @@
+[package]
+name = "agentdog"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "agentdog_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+agentdog-core = { path = "../crates/agentdog-core" }
+agentdog-storage = { path = "../crates/agentdog-storage" }
+agentdog-collectors = { path = "../crates/agentdog-collectors" }
+dirs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

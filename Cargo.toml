@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/agentdog-core",
+    "crates/agentdog-storage",
+    "crates/agentdog-collectors",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["AgentDog Contributors"]
+
+[workspace.dependencies]
+aho-corasick = "1"
+axum = "0.7"
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6"
+dirs = "5"
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled", "fts5"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v7", "serde"] }

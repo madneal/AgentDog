@@ -1,0 +1,48 @@
+rules:
+  - id: read-ssh-keys
+    name: 读取 SSH 私钥目录
+    enabled: true
+    risk_level: critical
+    action: prompt_user
+    target_kinds: [file_change, shell_exec, tool_call]
+    pattern: '(?i)(?:~/|/Users/[^/]+/|/home/[^/]+/)?\.ssh/(?:id_|config|known_hosts|authorized_keys)'
+
+  - id: read-aws-creds
+    name: 读取云凭据文件
+    enabled: true
+    risk_level: critical
+    action: prompt_user
+    target_kinds: [file_change, shell_exec, tool_call]
+    pattern: '(?i)(?:\.aws/credentials|\.kube/config|\.netrc|application_default_credentials\.json)'
+
+  - id: read-dotenv
+    name: 访问 .env 环境变量文件
+    enabled: true
+    risk_level: high
+    action: prompt_user
+    target_kinds: [file_change, shell_exec, tool_call]
+    pattern: '(?i)(?:^|[/\s"''])\.env(?:\.[a-z0-9_-]+)?(?:$|[/\s"''])'
+
+  - id: destructive-rm
+    name: 高危递归删除命令
+    enabled: true
+    risk_level: critical
+    action: prompt_user
+    target_kinds: [shell_exec, tool_call]
+    pattern: '(?i)\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r'
+
+  - id: curl-pipe-shell
+    name: 远程脚本管道直接执行
+    enabled: true
+    risk_level: critical
+    action: prompt_user
+    target_kinds: [shell_exec, tool_call]
+    pattern: '(?i)\b(?:curl|wget)\b[^|]*\|\s*(?:sh|bash|zsh|python|node)\b'
+
+  - id: git-force-push
+    name: Git 强制推送
+    enabled: true
+    risk_level: high
+    action: prompt_user
+    target_kinds: [shell_exec, tool_call]
+    pattern: '(?i)\bgit\s+push\b[^\n]*(?:--force|-f\b|--force-with-lease)'
