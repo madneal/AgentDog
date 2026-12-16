@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="920" height="510" role="img" aria-label="AgentDog 系统架构图">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7d8fa3" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0.5" y="0.5" width="919" height="509" rx="16" fill="#141820" stroke="#263041" stroke-width="1" />
+
+  <!-- Top Title Bar -->
+  <text x="32" y="34" class="font-sans" font-size="16" font-weight="700" fill="#f1f5f9">AgentDog 系统架构</text>
+  <rect x="652" y="16" width="236" height="24" rx="12" fill="#1e2634" stroke="#2e3b50" stroke-width="1" />
+  <circle cx="668" cy="28" r="4" fill="#34d399" />
+  <text x="680" y="32" class="font-mono" font-size="11.5" fill="#94a3b8">100% Local · Rust + Tauri v2</text>
+
+  <!-- ==================== LAYER 1: AI AGENT ENTRY ==================== -->
+  <rect x="32" y="54" width="856" height="92" rx="12" fill="#1a202c" stroke="#2b3648" stroke-width="1" stroke-dasharray="5 4" />
+  <text x="50" y="75" class="font-sans" font-size="11.5" font-weight="600" fill="#94a3b8">01 · AI AGENT 接入层</text>
+
+  <!-- Node: Claude Code -->
+  <rect x="110" y="86" width="280" height="48" rx="9" fill="#212938" stroke="#3b4a62" stroke-width="1.2" />
+  <text x="250" y="107" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="600" fill="#f8fafc">Claude Code / AI Agent</text>
+  <text x="250" y="124" text-anchor="middle" class="font-mono" font-size="11" fill="#94a3b8">PreToolUse · PostToolUse Hooks</text>
+
+  <!-- Arrow: Agent <-> Hook Script -->
+  <line x1="396" y1="110" x2="524" y2="110" stroke="#7d8fa3" stroke-width="1.6" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)" />
+  <text x="460" y="102" text-anchor="middle" class="font-mono" font-size="11" fill="#94a3b8">stdin / exit</text>
+
+  <!-- Node: claude-hook.sh -->
+  <rect x="530" y="86" width="280" height="48" rx="9" fill="#212938" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="670" y="107" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#fef3c7">scripts/claude-hook.sh</text>
+  <text x="670" y="124" text-anchor="middle" class="font-sans" font-size="11" fill="#cbd5e1">本地转发 · 服务未启动时 fail-open</text>
+
+  <!-- ==================== CONNECTOR 1 -> 2 (Centered, Straight) ==================== -->
+  <line x1="460" y1="146" x2="460" y2="188" stroke="#f59e0b" stroke-width="1.8" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <rect x="476" y="156" width="292" height="22" rx="6" fill="#1e2430" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1" />
+  <text x="622" y="171" text-anchor="middle" class="font-mono" font-size="11" fill="#fbbf24">HTTP 127.0.0.1:47291 · 200 放行 / 403 阻断</text>
+
+  <!-- ==================== LAYER 2: RUST CORE ENGINE ==================== -->
+  <rect x="32" y="192" width="856" height="122" rx="12" fill="#1a202c" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.2" />
+  <text x="50" y="214" class="font-sans" font-size="11.5" font-weight="600" fill="#38bdf8">02 · AGENTDOG 本地核心引擎（Rust Workspace）</text>
+
+  <!-- Step 1: Hook Server -->
+  <rect x="56" y="228" width="236" height="68" rx="10" fill="#212938" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="174" y="252" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="600" fill="#f8fafc">Hook 服务 &amp; 审批通道</text>
+  <text x="174" y="270" text-anchor="middle" class="font-mono" font-size="11" fill="#7dd3fc">agentdog-collectors</text>
+  <text x="174" y="286" text-anchor="middle" class="font-sans" font-size="11" fill="#94a3b8">Axum HTTP · 30s 阻塞审批</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="296" y1="262" x2="338" y2="262" stroke="#7d8fa3" stroke-width="1.8" marker-end="url(#arr-slate)" />
+
+  <!-- Step 2: Policy Engine -->
+  <rect x="342" y="228" width="236" height="68" rx="10" fill="#212938" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="460" y="252" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="600" fill="#f8fafc">策略判定引擎</text>
+  <text x="460" y="270" text-anchor="middle" class="font-mono" font-size="11" fill="#c4b5fd">agentdog-core · PolicyEngine</text>
+  <text x="460" y="286" text-anchor="middle" class="font-sans" font-size="11" fill="#94a3b8">default-rules.yaml 高危规则</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="582" y1="262" x2="624" y2="262" stroke="#7d8fa3" stroke-width="1.8" marker-end="url(#arr-slate)" />
+
+  <!-- Step 3: Redactor -->
+  <rect x="628" y="228" width="236" height="68" rx="10" fill="#212938" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="746" y="252" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="600" fill="#f8fafc">敏感信息脱敏器</text>
+  <text x="746" y="270" text-anchor="middle" class="font-mono" font-size="11" fill="#6ee7b7">agentdog-core · Redactor</text>
+  <text x="746" y="286" text-anchor="middle" class="font-sans" font-size="11" fill="#94a3b8">遮罩 Key / JWT / 私钥 · 路径 ~</text>
+
+  <!-- ==================== CONNECTORS 2 -> 3 (2 Parallel Vertical Arrows, Zero Crossing) ==================== -->
+  <!-- Left Vertical Arrow: Core <-> UI (at x=234, centered on UI card) -->
+  <line x1="234" y1="314" x2="234" y2="362" stroke="#f59e0b" stroke-width="1.8" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <rect x="248" y="327" width="184" height="22" rx="6" fill="#1e2430" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1" />
+  <text x="340" y="342" text-anchor="middle" class="font-sans" font-size="11" fill="#fbbf24">高危弹窗审批 · 放行 / 拒绝</text>
+
+  <!-- Right Vertical Arrow: Redactor -> SQLite (at x=686, centered on SQLite card) -->
+  <line x1="686" y1="314" x2="686" y2="362" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-emerald)" />
+  <rect x="488" y="327" width="184" height="22" rx="6" fill="#1e2430" stroke="#34d399" stroke-opacity="0.35" stroke-width="1" />
+  <text x="580" y="342" text-anchor="middle" class="font-sans" font-size="11" fill="#6ee7b7">脱敏后异步微批落盘 (WAL)</text>
+
+  <!-- ==================== LAYER 3: DESKTOP UI & LOCAL STORAGE ==================== -->
+  <rect x="32" y="366" width="856" height="118" rx="12" fill="#1a202c" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.2" />
+  <text x="50" y="388" class="font-sans" font-size="11.5" font-weight="600" fill="#34d399">03 · 桌面交互与本地持久化（纯离线 · 零云端上报）</text>
+
+  <!-- Left Card: Desktop UI -->
+  <rect x="56" y="402" width="356" height="66" rx="10" fill="#212938" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="234" y="425" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="600" fill="#f8fafc">Tauri v2 + React 桌面界面</text>
+  <text x="234" y="443" text-anchor="middle" class="font-mono" font-size="11" fill="#7dd3fc">src-tauri · ui/</text>
+  <text x="234" y="459" text-anchor="middle" class="font-sans" font-size="11" fill="#94a3b8">系统托盘 · 会话时间线 · 全文检索 · 审批弹窗</text>
+
+  <!-- Horizontal Arrow: UI -> Storage -->
+  <line x1="416" y1="435" x2="504" y2="435" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-sky)" />
+  <text x="460" y="427" text-anchor="middle" class="font-mono" font-size="11" fill="#7dd3fc">IPC 查询</text>
+
+  <!-- Right Card: SQLite Storage -->
+  <rect x="508" y="402" width="356" height="66" rx="10" fill="#212938" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="686" y="425" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="600" fill="#f8fafc">SQLite 本地存储 (WAL + FTS5)</text>
+  <text x="686" y="443" text-anchor="middle" class="font-mono" font-size="11" fill="#6ee7b7">agentdog-storage · ~/.agentdog/data.db</text>
+  <text x="686" y="459" text-anchor="middle" class="font-sans" font-size="11" fill="#94a3b8">读写分离 · 微批写入 Actor · 中英文全文索引</text>
+</svg>

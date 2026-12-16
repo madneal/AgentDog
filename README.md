@@ -7,6 +7,14 @@
 - **高危操作实时拦截**：通过本地 Hook 服务（`127.0.0.1:47291`）在 `PreToolUse` 阶段匹配规则并弹窗审批。
 - **时间线回放与全文检索**：按会话串联用户输入、工具调用、Shell 执行与文件变更，支持中英文 FTS5 检索。
 
+## 系统架构
+
+![AgentDog 系统架构](assets/architecture.svg)
+
+- **采集与容错**：`scripts/claude-hook.sh` 将 Agent 工具调用转发到本地 `127.0.0.1:47291`；AgentDog 未启动时默认放行（fail-open）。
+- **规则与审批**：`PreToolUse` 阶段匹配 `rules/default-rules.yaml`，命中高危规则时拉起桌面弹窗等待人工决策（30 秒超时默认拒绝并返回 `403` 阻断）。
+- **脱敏与存储**：事件落盘前经 `Redactor` 遮罩密钥与本机路径，异步微批写入本地 `~/.agentdog/data.db`，界面通过 Tauri IPC 只读查询与 FTS5 检索。
+
 ## 目录结构
 
 ```text
