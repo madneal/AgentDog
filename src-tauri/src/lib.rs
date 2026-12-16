@@ -81,7 +81,7 @@ pub fn run() {
 
     tauri::Builder::default()
         .setup(move |app| {
-            let storage = Storage::open(&db_path)?;
+            let storage = tauri::async_runtime::block_on(async { Storage::open(&db_path) })?;
             let policy = Arc::new(PolicyEngine::from_yaml(DEFAULT_RULES_YAML)?);
             let redactor = Arc::new(Redactor::default());
             let approvals = ApprovalBroker::new();

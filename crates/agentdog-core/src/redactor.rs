@@ -168,7 +168,7 @@ impl Redactor {
                 text = Cow::Owned(s);
             }
         }
-        if text.contains(":\Users\") || text.contains(":\users\") {
+        if text.contains(":\\Users\\") || text.contains(":\\users\\") {
             if let Cow::Owned(s) = r.win_home.replace_all(&text, "~") {
                 text = Cow::Owned(s);
             }

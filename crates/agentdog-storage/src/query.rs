@@ -132,13 +132,19 @@ pub fn search_events(conn: &Connection, filter: &SearchFilter) -> Result<Vec<Eve
         return rows.collect();
     }
 
-    let like_pattern = format!("%{}%", trimmed.replace('%', "\%").replace('_', "\_"));
+    let like_pattern = format!(
+        "%{}%",
+        trimmed
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_")
+    );
     let mut stmt = conn.prepare_cached(
         "SELECT seq, id, session_id, timestamp_ms, source, agent_kind, event_kind,
                 tool_name, target, risk_level, decision, rule_id, duration_ms,
                 summary, payload_json
          FROM events
-         WHERE (summary LIKE ?1 ESCAPE '\' OR search_text LIKE ?1 ESCAPE '\')
+         WHERE (summary LIKE ?1 ESCAPE '\\' OR search_text LIKE ?1 ESCAPE '\\')
            AND (?2 IS NULL OR risk_level >= ?2)
            AND (?3 IS NULL OR agent_kind = ?3)
            AND (?4 IS NULL OR event_kind = ?4)
@@ -159,7 +165,7 @@ fn build_trigram_fts_query(raw: &str) -> Option<String> {
     }
     let escaped: Vec<String> = tokens
         .into_iter()
-        .map(|t| format!(""{}"", t.replace('"', """")))
+        .map(|t| format!("\"{}\"", t.replace('"', "\"\"")))
         .collect();
     Some(escaped.join(" AND "))
 }
